@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASD EXTERNAL IOS</title>
+  <style>
+    :root {
+      --bg: #020305;
+      --surface: #060912;
+      --surface-2: #0b1120;
+      --line: rgba(29, 78, 216, 0.34);
+      --accent: #1d4ed8;
+      --accent-2: #1e3a8a;
+      --glow: #3b82f6;
+      --text: #eef2ff;
+      --muted: #7f8ca8;
+      --ok: #38bdf8;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% -12%, rgba(29, 78, 216, 0.25), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 36px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.78);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 17, 32, 0.85);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      color: #dbeafe;
+    }
+    .badge {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(30, 58, 138, 0.45);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      font-size: 10px;
+    }
+    .pill {
+      font-size: 10px;
+      color: #93c5fd;
+      border: 1px solid rgba(37, 99, 235, 0.45);
+      background: rgba(15, 23, 42, 0.7);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .body { padding: 18px 16px; }
+    .hidden { display: none; }
+    h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0 12px;
+      margin-bottom: 12px;
+    }
+    .field input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      padding: 13px 0;
+      font-size: 15px;
+      outline: none;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #eff6ff;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      margin-top: 10px;
+    }
+    .link-btn {
+      background: none;
+      border: 0;
+      color: #93c5fd;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .err { min-height: 18px; font-size: 12px; color: var(--err); margin-top: 10px; text-align: center; }
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav button.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset.active {
+      border-color: var(--glow);
+      color: #93c5fd;
+      background: rgba(30, 58, 138, 0.25);
+    }
+    .row {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+    .row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .step-controls { display: flex; align-items: center; gap: 6px; }
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: #bfdbfe;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .val {
+      min-width: 34px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--glow); margin: 0; }
+    .toggle-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .toggle-item small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .sw {
+      appearance: none;
+      width: 42px;
+      height: 24px;
+      border-radius: 99px;
+      background: #162038;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sw::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      top: 3px;
+      left: 3px;
+      transition: 0.18s;
+    }
+    .sw:checked { background: var(--accent); }
+    .sw:checked::before { transform: translateX(18px); background: #fff; }
+    .meter {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+    }
+    .meter > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), var(--glow));
+      transition: width 0.2s;
+    }
+    .status { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; min-height: 16px; }
+    .key-form { display: flex; gap: 8px; margin-bottom: 1
